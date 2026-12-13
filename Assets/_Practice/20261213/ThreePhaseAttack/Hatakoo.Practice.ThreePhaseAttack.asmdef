@@ -1,0 +1,10 @@
+{
+    "name": "Hatakoo.Practice.ThreePhaseAttack",
+    "rootNamespace": "Hatakoo.Practice.ThreePhaseAttack",
+    "references": [
+        "Unity.InputSystem"
+    ],
+    "overrideReferences": true,
+    "precompiledReferences": [],
+    "autoReferenced": true
+}
