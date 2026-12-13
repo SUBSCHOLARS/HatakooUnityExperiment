@@ -21,6 +21,7 @@ namespace Hatakoo.Practice.Collision
             {
                 Destroy(this.gameObject);
             }
+            // Rigidbodyが片方ない構成ならcollision.collider.CompareTag("Child")と書ける？
             if(collision.gameObject.CompareTag("Child"))
             {
                 Debug.Log("Collided with child");
