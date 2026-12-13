@@ -27,6 +27,6 @@ public class ControllerWithActionAndPlayerInputComponent : MonoBehaviour
 
     public void OnJump(InputAction.CallbackContext context)
     {
-        Debug.Log("Jumping");
+        if(context.performed) Debug.Log("Jumping");
     }
 }
