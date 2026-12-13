@@ -15,7 +15,7 @@
   - `README.md`：上半分がお題シート、下半分（`---` より下）が本人の実装メモと振り返り
   - `Hatakoo.Practice.<お題名>.asmdef`：お題ごとのアセンブリ。名前空間も同じ名前
   - `Scenes/`、`Scripts/`
-  - `Docs~/`：提出用の GIF・スクショ（名前が `~` で終わるので Unity はインポートしない）
+  - `Docs~/`：提出用の `demo.gif`（人が見る用）と `frames.png`（時刻付きのコマ割り。レビュー用）。名前が `~` で終わるので Unity はインポートしない。素振りでは無いこともある
 - `Assets/Others/`：URP 設定やプロジェクト全体の Input Actions など、共通のもの
 
 ## ブランチと PR
