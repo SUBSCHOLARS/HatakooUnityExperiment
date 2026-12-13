@@ -26,5 +26,5 @@
 
 | ID | 出題日 | お題名 | モード | 領域 | 型 | ライブラリ | 難易度 | 状態 | 所要時間 | 手応え | キーワード |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 001 | 2026-12-13 | Collision | 自主 | 物理 | - | 標準のみ | - | 要記入 | - | - | OnCollisionEnter, CompareTag, 名前空間と型名の衝突 |
-| 002 | 2026-12-13 | TryNotToUseUpdate | 自主 | 入力・操作 | 制約 | 標準のみ | - | 要記入 | - | - | InputSystem.actions, PlayerInput + Unity Events, asmdef |
+| 001 | 2026-12-13 | Collision | 自主 | 物理 | - | 標準のみ | - | 完了 | 30分 | 易 | OnCollisionEnter, CompareTag, 名前空間と型名の衝突 |
+| 002 | 2026-12-13 | TryNotToUseUpdate | 自主 | 入力・操作 | 制約 | 標準のみ | - | 完了 | 30分 | 易 | InputSystem.actions, PlayerInput + Unity Events, asmdef |
