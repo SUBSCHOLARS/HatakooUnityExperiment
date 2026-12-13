@@ -1,3 +1,14 @@
 {
-	"name": "Hatakoo.Practice.Collision"
+    "name": "Hatakoo.Practice.Collision",
+    "rootNamespace": "Hatakoo.Practice.Collision",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
 }
