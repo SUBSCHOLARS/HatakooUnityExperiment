@@ -33,14 +33,13 @@ namespace Hatakoo.Practice.ThreePhaseAttack
         void Update()
         {
             var move = new Vector3(_moveInput.x, 0f, _moveInput.y) * _speed * Time.deltaTime;
-            transform.Translate(move);
+            var currentAttackPhase = _attackPhase;
+            if(currentAttackPhase == AttackPhase.Idle)　transform.Translate(move);
         }
 
         public void OnMove(InputAction.CallbackContext context)
         {
-            var currentAttackPhase = _attackPhase;
-            _moveInput = Vector2.zero;
-            if(currentAttackPhase == AttackPhase.Idle) _moveInput = context.ReadValue<Vector2>();
+            _moveInput = context.ReadValue<Vector2>();
         }
 
         public void OnAttack(InputAction.CallbackContext context)
@@ -80,7 +79,6 @@ namespace Hatakoo.Practice.ThreePhaseAttack
                         _attackPhase = AttackPhase.Idle;
                         attackDetectCollision.SetActive(false);
                         _playerRenderer.material = materials[(int)_attackPhase];
-                        yield return _yieldInstruction;
                         yield break;
                 }
                 yield return StartCoroutine(AttackPhaseRoutine(_attackPhase));
