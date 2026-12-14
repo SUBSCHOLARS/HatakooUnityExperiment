@@ -144,3 +144,8 @@ crashlytics-build.properties
 /[Aa]ssets/_Practice/**/Docs~/*.mov
 
 /Packages/nuget-packages/InstalledPackages*
+
+/[Aa]ssets/Plugins/
+/[Aa]ssets/Resources/
+/[Aa]ssets/Plugins.meta
+/[Aa]ssets/Resources.meta
