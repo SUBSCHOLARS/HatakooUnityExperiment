@@ -142,3 +142,5 @@ crashlytics-build.properties
 # 練習お題の録画の元ファイル（Docs~ には demo.gif と frames.png だけをコミットする）
 /[Aa]ssets/_Practice/**/Docs~/*.mp4
 /[Aa]ssets/_Practice/**/Docs~/*.mov
+
+/Packages/nuget-packages/InstalledPackages*
