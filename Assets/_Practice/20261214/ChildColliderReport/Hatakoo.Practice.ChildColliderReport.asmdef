@@ -1,0 +1,10 @@
+{
+    "name": "Hatakoo.Practice.ChildColliderReport",
+    "rootNamespace": "Hatakoo.Practice.ChildColliderReport",
+    "references": [
+        "Unity.InputSystem"
+    ],
+    "overrideReferences": true,
+    "precompiledReferences": [],
+    "autoReferenced": true
+}
