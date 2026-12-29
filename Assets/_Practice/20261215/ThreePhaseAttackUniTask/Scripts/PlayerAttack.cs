@@ -14,7 +14,7 @@ namespace Hatakoo.Practice.ThreePhaseAttackUniTask
         [SerializeField]
         private float speed;
         private Renderer _playerRender;
-        private AttackState _cuurentAttackState;
+        private AttackState _curentAttackState;
         private Vector2 _moveInput = Vector2.zero;
         private CancellationTokenSource _cts;
         private bool isAttacking = false;
@@ -22,7 +22,7 @@ namespace Hatakoo.Practice.ThreePhaseAttackUniTask
         void Start()
         {
             _playerRender = GetComponent<Renderer>();
-            _cuurentAttackState = AttackState.Idle;
+            _curentAttackState = AttackState.Idle;
             /// Startでnew CncellationTokenSourceは非推奨。そもそもCancellationTokenSourceは再利用できない使い捨て。
             // _cts = new CancellationTokenSource();
             attackObject.SetActive(false);
@@ -32,7 +32,7 @@ namespace Hatakoo.Practice.ThreePhaseAttackUniTask
         void Update()
         {
             var move = new Vector3(_moveInput.x, 0f, _moveInput.y) * speed * Time.deltaTime;
-            var currentAttackState = _cuurentAttackState;
+            var currentAttackState = _curentAttackState;
             if(currentAttackState == AttackState.Idle) transform.Translate(move);
         }
         public void OnMove(InputAction.CallbackContext context)
@@ -62,7 +62,7 @@ namespace Hatakoo.Practice.ThreePhaseAttackUniTask
         {
             if(token.IsCancellationRequested) return;
             ChangeColor(color);
-            _cuurentAttackState = attackState;
+            _curentAttackState = attackState;
             Debug.Log($"Phase: {attackState}");
             attackObject.SetActive(attackState == AttackState.Detect);
             
@@ -85,9 +85,9 @@ namespace Hatakoo.Practice.ThreePhaseAttackUniTask
         public void CancelIndication(CancellationToken canceledToken)
         {
             ChangeColor(Color.white);
-            _cuurentAttackState = AttackState.Idle;
-            Debug.Log($"Phase: {_cuurentAttackState} (Canceled)");
-            attackObject.SetActive(_cuurentAttackState == AttackState.Detect);
+            _curentAttackState = AttackState.Idle;
+            Debug.Log($"Phase: {_curentAttackState} (Canceled)");
+            attackObject.SetActive(_curentAttackState == AttackState.Detect);
         }
         public void ChangeColor(Color color)
         {
