@@ -55,6 +55,7 @@ namespace Hatakoo.Practice.ThreePhaseAttackUniTask
             await ChangePlayerStateAndWaitAsync(Color.gray, AttackState.Stiff, token);
 
             ChangePlayerStateAndWaitAsync(Color.white, AttackState.Idle, token).Forget();
+            CancelAndDispose();
             isAttacking = false;
         }
         public async UniTask ChangePlayerStateAndWaitAsync(Color color, AttackState attackState, CancellationToken token)
@@ -85,7 +86,7 @@ namespace Hatakoo.Practice.ThreePhaseAttackUniTask
         {
             ChangeColor(Color.white);
             _cuurentAttackState = AttackState.Idle;
-            Debug.Log($"Phase: {_cuurentAttackState}: (Canceled)");
+            Debug.Log($"Phase: {_cuurentAttackState} (Canceled)");
             attackObject.SetActive(_cuurentAttackState == AttackState.Detect);
         }
         public void ChangeColor(Color color)
@@ -97,6 +98,11 @@ namespace Hatakoo.Practice.ThreePhaseAttackUniTask
             _cts?.Cancel(); // 処理をキャンセル
             _cts?.Dispose(); // メモリ解法
             _cts = null; // 参照をクリア
+        }
+
+        void OnDestroy()
+        {
+            CancelAndDispose();
         }
     }
     public enum AttackState
