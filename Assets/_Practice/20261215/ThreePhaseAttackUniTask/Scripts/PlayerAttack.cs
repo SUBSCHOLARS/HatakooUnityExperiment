@@ -54,7 +54,7 @@ namespace Hatakoo.Practice.ThreePhaseAttackUniTask
             
             await ChangePlayerStateAndWaitAsync(Color.gray, AttackState.Stiff, token);
 
-            await ChangePlayerStateAndWaitAsync(Color.white, AttackState.Idle, token);
+            ChangePlayerStateAndWaitAsync(Color.white, AttackState.Idle, token).Forget();
             isAttacking = false;
         }
         public async UniTask ChangePlayerStateAndWaitAsync(Color color, AttackState attackState, CancellationToken token)
@@ -70,6 +70,7 @@ namespace Hatakoo.Practice.ThreePhaseAttackUniTask
         public void OnCancel(InputAction.CallbackContext context)
         {
             if(!context.performed) return;
+            if(_cts == null) return;
             var canceledToken = _cts.Token;
             CancelAndDispose();
             CancelIndication(canceledToken);
@@ -84,7 +85,7 @@ namespace Hatakoo.Practice.ThreePhaseAttackUniTask
         {
             ChangeColor(Color.white);
             _cuurentAttackState = AttackState.Idle;
-            Debug.Log($"Phase: {_cuurentAttackState}: （Canceled）");
+            Debug.Log($"Phase: {_cuurentAttackState}: (Canceled)");
             attackObject.SetActive(_cuurentAttackState == AttackState.Detect);
         }
         public void ChangeColor(Color color)
