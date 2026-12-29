@@ -1,0 +1,9 @@
+{
+    "name": "Hatakoo.Practice.ThreePhaseAttackUniTask",
+    "rootNamespace": "Hatakoo.Practice.ThreePhaseAttackUniTask",
+    "references": [
+        "Unity.InputSystem",
+        "UniTask"
+    ],
+    "autoReferenced": true
+}
