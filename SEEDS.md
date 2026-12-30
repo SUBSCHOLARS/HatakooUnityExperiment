@@ -13,3 +13,4 @@
 | `collision.gameObject` が何を指すかを、Trigger（`OnTriggerEnter` の `Collider other`）と比べる | #004 採点 | 素振り（検証） |
 | transform で動かす親が動的 Rigidbody の子を押し込んで吹き飛ばす。Kinematic Rigidbody + `MovePosition` で動かすと押し方と通知がどう変わるか | #004 採点 | 素振り（比較） |
 | 親子でそれぞれ Rigidbody を持つと、Transform の親子と物理の親子がずれる（子が親に置いていかれる）。Joint で繋ぐ・親の Rigidbody だけにする、と比べる | #004 採点 | 素振り（検証） |
+| 敵の攻撃やシーン遷移など、自分以外の都合で消えるオブジェクトの非同期処理を漏れなく止める。`OnDestroy` を自分で書かず、`destroyCancellationToken` と被弾用の合図を1つに合わせる | #005 採点 | 素振り（指定 UniTask） |
