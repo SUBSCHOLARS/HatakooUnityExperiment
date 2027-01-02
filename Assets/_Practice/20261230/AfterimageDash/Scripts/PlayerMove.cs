@@ -10,6 +10,7 @@ namespace Hatakoo.Practice.AfterimageDash
         [SerializeField]
         private float dashPower;
         private Vector2 moveInput;
+        private Vector3 moveVector;
         private Rigidbody rb;
         private bool isDash;
         public bool IsDash => isDash;
@@ -22,8 +23,14 @@ namespace Hatakoo.Practice.AfterimageDash
         // Update is called once per frame
         void Update()
         {
-            var move = new Vector3(-moveInput.y, 0, moveInput.x) * speed * Time.deltaTime;
+            var rawMove = new Vector3(-moveInput.y, 0, moveInput.x);
+            var move = rawMove  * speed * Time.deltaTime;
             transform.Translate(move);
+            // 以前はspeedやTime.deltaTimeなどの余計なものをかけたままmoveを入れていたが、瞬間的に力を加えるときに使う数値にTime.deltaTimeを入れると結果が変わってしまう
+            if(rawMove != Vector3.zero)
+            {
+                moveVector = rawMove;
+            }
         }
 
         public void OnMove(InputAction.CallbackContext context)
@@ -35,9 +42,8 @@ namespace Hatakoo.Practice.AfterimageDash
             if(context.performed)
             {
                 isDash = true;
-                var move = new Vector3(-moveInput.y, 0, moveInput.x);
                 // Impulseは一瞬だけ力を加えるのでTime.deltaTimeはいらない
-                rb.AddForce(move * dashPower, ForceMode.Impulse);
+                rb.AddForce(moveVector * dashPower, ForceMode.Impulse);
                 Debug.Log("Dash: Start");
             }
         }
