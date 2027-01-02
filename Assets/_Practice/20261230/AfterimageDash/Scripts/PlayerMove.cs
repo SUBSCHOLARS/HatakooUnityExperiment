@@ -18,6 +18,7 @@ namespace Hatakoo.Practice.AfterimageDash
         void Start()
         {
             rb = GetComponent<Rigidbody>();
+            moveVector = new Vector3(-1, 0, 0);
         }
 
         // Update is called once per frame
